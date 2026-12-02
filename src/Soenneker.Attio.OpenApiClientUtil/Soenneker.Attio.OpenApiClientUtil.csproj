@@ -48,6 +48,6 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.64" />
         <PackageReference Include="Soenneker.Attio.HttpClients" Version="11.0.122" />
-        <PackageReference Include="Soenneker.Attio.OpenApiClient" Version="11.0.81" />
+        <PackageReference Include="Soenneker.Attio.OpenApiClient" Version="11.0.82" />
     </ItemGroup>
 </Project>
