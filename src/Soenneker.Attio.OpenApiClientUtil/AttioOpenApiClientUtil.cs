@@ -21,13 +21,14 @@ public sealed class AttioOpenApiClientUtil : IAttioOpenApiClientUtil
 
     public AttioOpenApiClientUtil(IAttioOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<AttioOpenApiClient>(async token =>
+        _client = new AsyncSingleton<AttioOpenApiClient>((httpClientUtil, configuration), static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var (clientProvider, config) = ((IAttioOpenApiHttpClient, IConfiguration))state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var apiKey = configuration.GetStringStrict("Attio:ApiKey");
-            string authHeaderName = configuration["Attio:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = configuration["Attio:AuthHeaderValueTemplate"] ?? "Bearer {token}";
+            var apiKey = config.GetStringStrict("Attio:ApiKey");
+            string authHeaderName = config["Attio:AuthHeaderName"] ?? "Authorization";
+            string authHeaderValueTemplate = config["Attio:AuthHeaderValueTemplate"] ?? "Bearer {token}";
             string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),
