@@ -28,8 +28,8 @@ public sealed class AttioOpenApiClientUtil : IAttioOpenApiClientUtil
 
             var apiKey = config.GetStringStrict("Attio:ApiKey");
             string authHeaderName = config["Attio:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = config["Attio:AuthHeaderValueTemplate"] ?? "Bearer {token}";
-            string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
+            string? template = config["Attio:AuthHeaderValueTemplate"];
+            string authHeaderValue = template is null ? "Bearer " + apiKey : template.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),
                 httpClient: httpClient);
